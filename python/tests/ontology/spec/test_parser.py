@@ -814,6 +814,7 @@ def test_unquoted_lookup_checks_the_qualifier_before_the_field(tmp_path: Path, r
     for _ in range(2):
         model = OssieParser().parse(path)
         current = model.ontology_mappings[0]
+        assert current.concept_mappings[0].object_mappings[0].quoted_reference == "bare"
         assert current.concept_mappings[0].object_mappings[0].expression is current.semantic_model.lookup_dataset("T").field("id")
         path.write_text(OssieToSpecConverter.convert(model).to_ossie_yaml())
 
